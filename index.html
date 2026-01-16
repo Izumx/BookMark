@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "dashboard-bg": "#F4F7F7",
+              "dark-teal": "#0D2B2C",
+              "tag-bg": "#F0F2F2",
+              "text-main": "#1F2937",
+              "text-muted": "#6B7280",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-dashboard-bg h-screen flex overflow-hidden font-sans text-text-main"
+  >
+    <aside
+      class="w-64 bg-white border-r border-gray-200 flex flex-col h-full flex-shrink-0"
+    >
+      <div class="h-16 flex items-center px-6 border-b border-gray-100">
+        <svg
+          class="w-6 h-6 text-dark-teal mr-3"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+          ></path>
+        </svg>
+        <span class="font-bold text-lg tracking-tight text-dark-teal"
+          >Bookmark Manager</span
+        >
+      </div>
+
+      <div class="p-4 space-y-1">
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 bg-gray-100 text-dark-teal rounded-md font-medium text-sm"
+        >
+          <svg
+            class="w-5 h-5 mr-3 text-gray-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            ></path>
+          </svg>
+          Home
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 hover:text-dark-teal rounded-md font-medium text-sm transition-colors"
+        >
+          <svg
+            class="w-5 h-5 mr-3 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+            ></path>
+          </svg>
+          Archived
+        </a>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-4 py-2">
+        <h3
+          class="px-3 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"
+        >
+          Tags
+        </h3>
+        <div class="space-y-0.5"></div>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <header
+        class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0"
+      >
+        <div class="w-full max-w-md relative">
+          <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+          >
+            <svg
+              class="h-5 w-5 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+          </div>
+          <input
+            type="text"
+            placeholder="Search by title..."
+            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-dark-teal focus:border-dark-teal sm:text-sm"
+          />
+        </div>
+
+        <div class="flex items-center space-x-6 ml-4">
+          <button
+            class="bg-dark-teal hover:bg-opacity-90 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center shadow-sm transition-colors"
+          >
+            <svg
+              class="w-4 h-4 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              ></path>
+            </svg>
+            Add Bookmark
+          </button>
+          <img
+            src="https://placehold.co/40x40"
+            alt="Profile"
+            class="h-9 w-9 rounded-full object-cover border border-gray-200 cursor-pointer"
+          />
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-xl font-bold text-gray-900">All bookmarks</h2>
+          <button
+            class="bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded-md text-sm font-medium flex items-center shadow-sm hover:bg-gray-50"
+          >
+            <svg
+              class="w-4 h-4 mr-2 text-gray-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              ></path>
+            </svg>
+            Sort by
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center mr-3 border border-indigo-100"
+                >
+                  <img
+                    src="https://frontendmentor.io/static/images/logo-mobile.svg"
+                    class="w-6 h-6"
+                    alt="Icon"
+                    onerror="this.onerror=null; this.src='https://placehold.co/24?text=FM'"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    Frontend Mentor
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >frontendmentor.io</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              Improve your front-end coding skills by building real projects.
+              Solve real-world HTML, CSS and JavaScript challenges whilst
+              working to professional designs.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Practice</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Community</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                47
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                23 Sep
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                15 Jan
+              </div>
+              <div class="ml-auto">
+                <svg
+                  class="w-3.5 h-3.5 text-gray-400 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-black flex items-center justify-center mr-3 border border-gray-200"
+                >
+                  <span class="text-white font-bold text-xs">MDN</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    MDN Web Docs
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >developer.mozilla.org</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              The MDN Web Docs site provides information about Open Web
+              technologies including HTML, CSS, and APIs for both Web sites and
+              progressive web apps.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Reference</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >HTML</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >CSS</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >JavaScript</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                152
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                24 Sep
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                10 Jan
+              </div>
+              <div class="ml-auto">
+                <svg
+                  class="w-3.5 h-3.5 text-gray-400 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mr-3 border border-blue-100"
+                >
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+                    class="w-6 h-6"
+                    alt="Icon"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    React Docs
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >react.dev</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              The library for web and native user interfaces. Build user
+              interfaces out of individual pieces called components.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >JavaScript</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Framework</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Reference</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                0
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                Never
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                20 Feb
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center mr-3 border border-orange-100"
+                >
+                  <span class="text-orange-500 font-bold">C</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    Claude
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >claude.ai</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              An AI assistant created by Anthropic that can help with analysis,
+              writing, coding, math, and creative tasks through natural
+              conversation.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Tools</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >AI</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                73
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                23 Sep
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                18 Feb
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mr-3 border border-blue-200"
+                >
+                  <span class="text-blue-600 font-bold text-lg">&lt;&gt;</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    Web.dev
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >web.dev</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              Guidance to build modern web experiences that work on any browser.
+              Learn about web vitals, PWAs, and more.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Performance</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Tips</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                15
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                16 Aug
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                15 Feb
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center mr-3 border border-sky-100"
+                >
+                  <svg
+                    class="w-6 h-6 text-sky-400"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 54 33"
+                  >
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d="M27 0c-7.2 0-11.7 3.6-13.5 10.8 2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C30.744 13.09 33.808 16.2 40.5 16.2c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C36.756 3.11 33.692 0 27 0zM13.5 16.2C6.3 16.2 1.8 19.8 0 27c2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C17.244 29.29 20.308 32.4 27 32.4c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C23.256 19.31 20.192 16.2 13.5 16.2z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    Tailwind CSS
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >tailwindcss.com</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              A utility-first CSS framework for rapidly building modern websites
+              without ever leaving your HTML.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >CSS</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Framework</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Tools</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                52
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                19 Sep
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                12 Feb
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-black flex items-center justify-center mr-3 border border-gray-300"
+                >
+                  <span class="text-white font-bold text-xs">DEV</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    Dev.to
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >dev.to</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              A constructive and inclusive social network for software
+              developers. Share knowledge and grow your career.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Community</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Tips</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                210
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                2 Oct
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                18 Jan
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center mr-3 border border-red-100"
+                >
+                  <span class="text-red-500 font-bold text-xs">JS</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    JavaScript.info
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >javascript.info</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              The Modern JavaScript Tutorial. How it's done now. From the basics
+              to advanced topics with simple, but detailed explanations.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >JavaScript</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Tutorial</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                89
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                5 Nov
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                12 Dec
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col hover:shadow-md transition-shadow"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center mr-3 border border-gray-600"
+                >
+                  <span class="text-white font-bold text-xs">fCC</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 leading-tight">
+                    freeCodeCamp
+                  </h3>
+                  <a href="#" class="text-xs text-gray-500 hover:underline"
+                    >freecodecamp.org</a
+                  >
+                </div>
+              </div>
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+              Learn to code for free. Build projects. Earn certifications. An
+              open source community that helps you learn to code with free
+              online courses and certifications.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Learning</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Platform</span
+              >
+              <span
+                class="px-2 py-1 bg-tag-bg text-gray-600 text-xs rounded-md font-medium"
+                >Community</span
+              >
+            </div>
+            <div
+              class="flex items-center text-xs text-gray-400 pt-4 border-t border-gray-100 mt-auto"
+            >
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  ></path>
+                </svg>
+                340
+              </div>
+              <div class="flex items-center mr-4">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                1 Dec
+              </div>
+              <div class="flex items-center">
+                <svg
+                  class="w-3.5 h-3.5 mr-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                5 Jan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
